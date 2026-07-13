@@ -1,0 +1,100 @@
+%%{init:{
+"theme":"dark",
+"themeVariables":{
+"fontSize":"18px",
+"lineColor":"#9CA3AF"
+},
+"themeCSS":"
+
+g.mindmap-node.depth-0 circle{
+fill:#374151!important;
+stroke:#9CA3AF!important;
+stroke-width:3px!important;
+}
+
+g.mindmap-node.section-0 .mindmap-node-rect{
+fill:#22C55E!important;
+stroke:#15803D!important;
+}
+
+g.mindmap-node.section-1 .mindmap-node-rect{
+fill:#F59E0B!important;
+stroke:#D97706!important;
+}
+
+g.mindmap-node.section-2 .mindmap-node-rect{
+fill:#3B82F6!important;
+stroke:#2563EB!important;
+}
+
+.mindmap-node text{
+fill:white!important;
+font-size:18px!important;
+font-weight:bold!important;
+}
+
+path.mindmap-edge{
+stroke:#9CA3AF!important;
+stroke-width:4px!important;
+}
+
+"
+}}%%
+
+mindmap
+  root((Hyper Scale Ops))
+
+    Backend
+      🟢 FastAPI
+      🟢 Async / Await
+      🟢 SQLAlchemy
+      🟢 Alembic
+      🟢 Pydantic
+      🟢 Jinja2
+      🟢 PostgreSQL
+
+    Containers
+      🟢 Docker
+      🟢 Docker Hub
+      🟢 Multi-stage Builds
+      🟢 Image Optimization
+
+    Database
+      Oracle Cloud PostgreSQL
+        🟢 dev
+        🟢 test
+        🟢 pytest
+        🟢 prod
+
+
+    CI/CD
+      🟢 Jenkins
+      ⚪ GitHub Actions
+      🟢 Ruff
+      🟢 Multi-stage Pipelines
+      🟢 Email Notifications
+      🟢 Slack Notifications
+      ⚪ Trivy
+      ⚪ Sentry
+      🟢 Pytest
+      ⚪ BrowserStack
+
+
+    Observability
+      ⚪ OpenTelemetry
+      🟢 Datadog
+      ⚪ Prometheus
+      ⚪ Grafana
+      ⚪ New Relic
+
+    Kubernetes
+      ⚪ MicroK8s
+      ⚪ Helm
+      ⚪ NGINX Ingress
+
+    Cloud
+      🟢 Domain
+      🟢 SSL
+      🟢 Heroku
+      ⚪ AWS
+      ⚪ DigitalOcean

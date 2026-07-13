@@ -1,0 +1,252 @@
+---
+config:
+  fontFamily: Verdana, Geneva, sans-serif
+  theme: neo-dark
+  look: handDrawn
+  layout: elk
+---
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "primaryColor": "#2563EB",
+    "primaryTextColor": "#111827",
+    "primaryBorderColor": "#1D4ED8",
+    "lineColor": "#64748B",
+    "secondaryColor": "#F8FAFC",
+    "tertiaryColor": "#EEF2FF",
+    "fontSize": "50px"
+  },
+  "themeCSS": "path[data-testid='edge-path'], .edge-paths path, g.edgePath path { stroke-width: 14px !important; }"
+}}%%
+
+flowchart LR
+
+%% ==========================================================
+%% DEVELOPER
+%% ==========================================================
+
+subgraph DEV["👨‍💻 Developer Workstation"]
+    PY["Python 3.12"]
+    UV["uv"]
+    PYC["PyCharm Professional"]
+    GIT["Git"]
+    PM["Postman"]
+end
+
+%% ==========================================================
+%% APPLICATION
+%% ==========================================================
+
+subgraph APP["🚀 FastAPI Application"]
+
+    JI["Jinja2"]
+    API["FastAPI"]
+
+    subgraph CORE["Core Components"]
+        PYD["Pydantic"]
+        SQLA["SQLAlchemy Async"]
+        ALE["Alembic"]
+        ASYNC["Async/Await"]
+    end
+
+    EMAIL["Email Notifications"]
+end
+
+%% ==========================================================
+%% DATABASE
+%% ==========================================================
+
+subgraph DB["🗄 Oracle Cloud PostgreSQL"]
+
+    DEV1["dev1"]
+    DEV2["dev2"]
+    TEST["test"]
+    PYTEST["pytest"]
+    PROD["prod"]
+
+end
+
+%% ==========================================================
+%% QUALITY
+%% ==========================================================
+
+subgraph QUALITY["✅ Code Quality & Testing"]
+
+    RUFF["Ruff"]
+    PYTESTT["Pytest"]
+end
+
+%% ==========================================================
+%% SOURCE CONTROL
+%% ==========================================================
+
+subgraph SCM["📦 Source Control"]
+
+    GH["GitHub"]
+
+end
+
+%% ==========================================================
+%% CI/CD
+%% ==========================================================
+
+subgraph CICD["⚙ Jenkins"]
+
+    BUILD["Build"]
+    TESTS["Run Tests"]
+    LINT["Lint"]
+    DOCKER["Docker Build"]
+    DEPLOY["Deploy to Heroku"]
+    SLACK["Slack Notification"]
+    MAIL["Email Notification"]
+
+end
+
+%% ==========================================================
+%% CLOUD
+%% ==========================================================
+
+subgraph CLOUD["☁ Cloud"]
+
+    HEROKU["Heroku"]
+
+end
+
+%% ==========================================================
+%% DOMAIN
+%% ==========================================================
+
+subgraph DNS["🌍 DNS"]
+
+    DOMAIN["dev.adityalive.tech"]
+    SSL["SSL / HTTPS"]
+
+end
+
+%% ==========================================================
+%% OBSERVABILITY
+%% ==========================================================
+
+subgraph OBS["📈 Observability"]
+
+    DD["Datadog"]
+
+end
+
+%% ==========================================================
+%% CURRENT FLOW
+%% ==========================================================
+
+PY --> UV
+UV --> API
+
+PYC --> API
+PM --> API
+
+API --> PYD
+API --> SQLA
+API --> ALE
+API --> ASYNC
+API --> JI
+API --> EMAIL
+
+SQLA --> DEV1
+SQLA --> DEV2
+SQLA --> TEST
+SQLA --> PYTEST
+SQLA --> PROD
+
+API --> PYTESTT
+API --> RUFF
+
+GIT --> GH
+GH --> BUILD
+
+BUILD --> LINT
+LINT --> TESTS
+TESTS --> DOCKER
+DOCKER --> DEPLOY
+
+DEPLOY --> HEROKU
+HEROKU --> DOMAIN
+DOMAIN --> SSL
+
+HEROKU --> DD
+
+TESTS --> MAIL
+TESTS --> SLACK
+
+%% ==========================================================
+%% FUTURE ROADMAP
+%% ==========================================================
+
+subgraph FUTURE["🚧 Future Roadmap"]
+
+    GHA["GitHub Actions"]
+    MK8S["MicroK8s"]
+    HELM["Helm"]
+    NGINX["NGINX"]
+    OTEL["OpenTelemetry"]
+    PROM["Prometheus"]
+    GRAF["Grafana"]
+    NR["New Relic"]
+    SENTRY["Sentry"]
+    TRIVY["Trivy"]
+    VAULT["Vault / 1Password"]
+    LOCAL["LocalStack"]
+    TESTMAIL["testmail.app"]
+
+    TF["Terraform"]
+
+    DO["DigitalOcean"]
+    AWS["AWS"]
+
+    LAMBDA["AWS Lambda"]
+
+    BSTACK["BrowserStack"]
+
+end
+
+HEROKU -.-> MK8S
+MK8S -.-> HELM
+HELM -.-> NGINX
+
+API -.-> OTEL
+OTEL -.-> DD
+OTEL -.-> PROM
+PROM -.-> GRAF
+OTEL -.-> NR
+API -.-> SENTRY
+
+GH -.-> GHA
+
+GHA -.-> TRIVY
+
+GHA -.-> TF
+
+TF -.-> DO
+TF -.-> AWS
+
+AWS -.-> LAMBDA
+
+API -.-> LOCAL
+API -.-> TESTMAIL
+
+GHA -.-> BSTACK
+
+GHA -.-> VAULT
+
+%% ==========================================================
+%% COLORS
+%% ==========================================================
+
+style DEV fill:#DBEAFE,stroke:#2563EB,stroke-width:2px
+style APP fill:#DCFCE7,stroke:#16A34A,stroke-width:2px
+style DB fill:#FEF3C7,stroke:#D97706,stroke-width:2px
+style QUALITY fill:#F3E8FF,stroke:#9333EA,stroke-width:2px
+style SCM fill:#E0F2FE,stroke:#0284C7,stroke-width:2px
+style CICD fill:#FCE7F3,stroke:#DB2777,stroke-width:2px
+style CLOUD fill:#E0F7FA,stroke:#0891B2,stroke-width:2px
+style OBS fill:#ECFCCB,stroke:#65A30D,stroke-width:2px
+style DNS fill:#FFE4E6,stroke:#E11D48,stroke-width:2px
+style FUTURE fill:#F8FAFC,stroke:#64748B,stroke-dasharray: 5 5

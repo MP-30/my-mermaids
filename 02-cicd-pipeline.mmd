@@ -1,0 +1,17 @@
+---
+config:
+  theme: neo-dark
+  fontFamily: Verdana, Geneva, sans-serif
+  look: handDrawn
+---
+flowchart LR
+DEV[Developer]-->GH[GitHub]
+GH-->J[Jenkins]
+J-->L[Ruff]
+L-->P[Pytest]
+P-->D[Build Docker Image]
+D-->H[Push to Docker Hub]
+H-->HEROKU[Deploy to Heroku]
+HEROKU-->LIVE[dev.adityalive.tech]
+J-->S[Slack Notification]
+J-->E[Email Notification]

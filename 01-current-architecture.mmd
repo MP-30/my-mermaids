@@ -1,0 +1,91 @@
+---
+config:
+  fontFamily: Verdana, Geneva, sans-serif
+  theme: neo-dark
+  look: handDrawn
+---
+%%{init: {
+    "theme":"base",
+    "themeVariables":{
+        "fontSize":"38px"
+    },
+    "flowchart": {
+        "rankSpacing": 330,
+        "nodeSpacing": 50
+    },
+    "themeCSS": ".pyBlock polygon, [class*='pyBlock'] rect { fill: #FFD43B !important; background-color: #FFD43B !important; stroke: #306998 !important; stroke-width: 4px !important; color: #306998 !important; }"
+}}%%
+flowchart LR
+subgraph DEV["🟩 DEVELOPER WORKSTATION"]
+PY[Python]:::pyBlock
+UV[uv]
+PC[PyCharm Pro]
+PM[Postman]
+GIT[Git]
+end
+
+subgraph SCM["🟩 SOURCE CONTROL"]
+GH[GitHub]
+end
+
+subgraph CI["🟩 JENKINS CI/CD"]
+J[Jenkins]
+R[Ruff]
+T[Pytest]
+B[Build Docker Image]
+DH[Push Docker Image]
+N1[Slack Notification]
+N2[Email Notification]
+end
+
+subgraph REG["🟩 CONTAINER REGISTRY"]
+HUB[Docker Hub]
+end
+
+subgraph CLOUD["🟩 HEROKU"]
+HEROKU[Heroku]
+DOMAIN[dev.adityalive.tech]
+SSL[SSL HTTPS]
+end
+
+subgraph APP["🟩 FASTAPI APPLICATION"]
+API[FastAPI]
+ASYNC[Async]
+PYD[Pydantic]
+SQLA[SQLAlchemy Async]
+ALE[Alembic]
+JINJA[Jinja2]
+end
+
+subgraph DB["🟩 ORACLE CLOUD POSTGRESQL"]
+DEV1[dev1]
+DEV2[dev2]
+TEST[test]
+PYTESTDB[pytest]
+PROD[prod]
+end
+
+subgraph OBS["🟩 OBSERVABILITY"]
+DD[Datadog]
+end
+
+PY-->UV-->API
+PC-->API
+PM-->API
+GIT-->GH-->J
+J-->R-->T-->B-->DH-->HUB
+HUB-->HEROKU
+HEROKU-->DOMAIN-->SSL
+API-->ASYNC
+API-->PYD
+API-->SQLA
+API-->ALE
+API-->JINJA
+SQLA-->DEV1
+SQLA-->DEV2
+SQLA-->TEST
+SQLA-->PYTESTDB
+SQLA-->PROD
+API-->DD
+T-->N1
+T-->N2
